@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheDesignPlayroom | Geometric Home Painting & Decor</title>
+    <meta name="description" content="Professional home interior design and decor services across the United States. Geometric design specialists with mathematical precision.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #251a14;
+            --secondary: #e76f51;
+            --accent: #2a9d8f;
+            --light: #f8f4f1;
+            --dark: #120c08;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --border-radius: 0;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--light);
+            background-color: var(--primary);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background-color: var(--secondary);
+            color: var(--light);
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--secondary);
+        }
+
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(37, 26, 20, 0.95);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        /* .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+        } */
+
+        .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+
+        /* NEW: background image + dark gradient overlay */
+        background-image:
+            linear-gradient(135deg, rgba(15, 8, 6, 0.6), rgba(5, 3, 2, 0.7)),
+            url('assets/images/living-room-sofa.jpg');  /* <-- put your hero image here */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero-title {
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: rgba(248, 244, 241, 0.8);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-shapes {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.4;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background-color: var(--secondary);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            top: 10%;
+            right: 10%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background-color: var(--accent);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            top: 50%;
+            right: 20%;
+            animation: float 8s ease-in-out infinite 1s;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            background-color: var(--light);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            bottom: 10%;
+            right: 30%;
+            animation: float 7s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Services Preview */
+        .services-preview {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 90% 100%, 0 100%);
+        }
+
+        .service-card:nth-child(even) {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%, 10% 100%);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .service-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            padding-right: 2rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: rgba(248, 244, 241, 0.05);
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 90% 100%, 0 100%);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .about-image {
+            position: relative;
+            height: 400px;
+            background-color: var(--dark);
+            clip-path: polygon(0 0, 100% 0, 100% 80%, 90% 100%, 0 100%);
+                overflow: visible !important;
+            clip-path: none !important;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        /* Blog Preview */
+        .blog-preview {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background-color: var(--primary);
+            color: var(--light);
+            transition: var(--transition);
+            clip-path: polygon(0 0, 100% 0, 100% 95%, 95% 100%, 0 100%);
+            overflow: hidden;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .blog-image {
+            height: 200px;
+            background-color: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            color: rgba(248, 244, 241, 0.7);
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background-color: var(--dark);
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            background-color: rgba(248, 244, 241, 0.1);
+            color: var(--light);
+            font-family: 'Montserrat', sans-serif;
+            clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(248, 244, 241, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--secondary);
+        }
+
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(248, 244, 241, 0.1);
+            transition: var(--transition);
+            clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+        }
+
+        .social-link:hover {
+            background-color: var(--secondary);
+            transform: rotate(45deg);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(248, 244, 241, 0.1);
+            font-size: 0.9rem;
+            color: rgba(248, 244, 241, 0.6);
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            padding-top: 80px;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Legal Pages */
+        .legal-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .legal-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .legal-section h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .legal-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+        }
+
+        .legal-section h3 {
+            color: var(--accent);
+            margin: 1.5rem 0 1rem;
+        }
+
+        .legal-list {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .legal-list li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .legal-list li::before {
+            content: '■';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+        }
+
+        .back-btn {
+            margin-top: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Cookie Consent */
+        .cookie-consent {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--dark);
+            padding: 1.5rem;
+            z-index: 1001;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cookie-consent.active {
+            transform: translateY(0);
+        }
+
+        .cookie-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .cookie-text {
+            flex: 1;
+        }
+
+        .cookie-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-text {
+                padding-right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: var(--dark);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 3rem;
+                transition: var(--transition);
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .hero-shapes {
+                display: none;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .cookie-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cookie-btns {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .services-grid,
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        
+                /* FIX the submit button clipping issue */
+        .contact-form {
+            clip-path: none !important;       /* remove shape cutting */
+            overflow: visible !important;     /* reveal button */
+            height: auto !important;
+        }
+
+
+
+
+
+
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#home" class="logo">TheDesign<span>Playroom</span></a>
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#about" class="nav-link" data-page="about">About</a></li>
+                    <li><a href="#services" class="nav-link" data-page="services">Services</a></li>
+                    <li><a href="#blog" class="nav-link" data-page="blog">Blog</a></li>
+                    <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Geometric Design for Modern Living</h1>
+                    <p class="hero-subtitle">Transforming homes across the United States with mathematically-inspired interior design and precision painting services.</p>
+                    <div class="hero-btns">
+                        <a href="#services" class="btn" data-page="services">Our Services</a>
+                        <a href="#contact" class="btn btn-accent" data-page="contact">Get Quote</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+
+        <!-- Services Preview -->
+        <section class="section services-preview">
+            <div class="container">
+                <h2 class="section-title">Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-paint-roller"></i>
+                        </div>
+                        <h3 class="service-title">Geometric Painting</h3>
+                        <p>Precision wall painting with mathematical patterns, golden ratio proportions, and Fibonacci sequences for visually striking interiors.</p>
+                        <a href="#services" class="btn btn-accent" data-page="services">Learn More</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h3 class="service-title">Interior Design</h3>
+                        <p>Custom geometric design solutions that transform your space with sharp angles, asymmetric layouts, and mathematical harmony.</p>
+                        <a href="#services" class="btn btn-accent" data-page="services">Learn More</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="service-title">Color Consultation</h3>
+                        <p>Expert color theory application with our signature palette to create mathematically balanced and visually stunning environments.</p>
+                        <a href="#services" class="btn btn-accent" data-page="services">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section about-section" id="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 class="section-title">About TheDesignPlayroom</h2>
+                        <p>Founded on mathematical principles of design, TheDesignPlayroom brings geometric precision to home interiors across the United States.</p>
+                        <p>Our team of designers and painters are trained in applying Fibonacci sequences, golden ratios, and geometric patterns to create spaces that are both visually striking and mathematically harmonious.</p>
+                        <div class="about-stats">
+                            <div class="stat">
+                                <div class="stat-number">150+</div>
+                                <div class="stat-text">Projects Completed</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">25</div>
+                                <div class="stat-text">States Served</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">98%</div>
+                                <div class="stat-text">Client Satisfaction</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-number">5</div>
+                                <div class="stat-text">Design Awards</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img src="assets/images/livingroom.jpg" style="height: 400px;" alt="about-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Preview -->
+        <section class="section blog-preview">
+            <div class="container">
+                <h2 class="section-title">Design Insights</h2>
+                <div class="blog-grid">
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="assets/images/bedroom-5.jpg" alt="about-image">
+                        </div>
+                        <div class="blog-content">
+                            <h3 class="blog-title">The Golden Ratio in Modern Interiors</h3>
+                            <div class="blog-meta">
+                                <span class="blog-date">June 15, 2023</span>
+                                <span class="blog-category">Design Theory</span>
+                            </div>
+                            <p>Discover how applying the golden ratio creates spaces that feel naturally balanced and visually appealing.</p>
+                            <a href="#blog" class="btn" data-page="blog">Read More</a>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="assets/images/hanging-lights.jpg" alt="about-image">
+                        </div>
+                        <div class="blog-content">
+                            <h3 class="blog-title">Geometric Patterns: Beyond Basic Shapes</h3>
+                            <div class="blog-meta">
+                                <span class="blog-date">May 28, 2023</span>
+                                <span class="blog-category">Trends</span>
+                            </div>
+                            <p>Explore advanced geometric patterns that can transform ordinary rooms into mathematical masterpieces.</p>
+                            <a href="#blog" class="btn" data-page="blog">Read More</a>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="assets/images/living-room-sofa.jpg" alt="about-image">
+                        </div>
+                        <div class="blog-content">
+                            <h3 class="blog-title">Color Theory for Geometric Spaces</h3>
+                            <div class="blog-meta">
+                                <span class="blog-date">April 12, 2023</span>
+                                <span class="blog-category">Color Science</span>
+                            </div>
+                            <p>Learn how to select colors that enhance geometric designs without overwhelming the mathematical precision.</p>
+                            <a href="#blog" class="btn" data-page="blog">Read More</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="section newsletter">
+            <div class="container">
+                <h2 class="section-title">Stay Updated</h2>
+                <p>Subscribe to our newsletter for design tips, trends, and exclusive offers.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Your email address" required>
+                    <button type="submit" class="btn">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page">
+        <div class="container">
+            <div class="section">
+                <h1 class="section-title">About Us</h1>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>TheDesignPlayroom was founded in 2015 by a team of designers and mathematicians who believed that beautiful spaces should follow mathematical principles. We noticed that the most visually appealing interiors often unconsciously followed patterns found in nature - the Fibonacci sequence, golden ratio, and geometric symmetry.</p>
+                        <p>What started as a small studio in New York has grown into a nationwide service, bringing geometric precision to homes across the United States. Our unique approach combines artistic vision with mathematical rigor to create spaces that are both beautiful and harmonious.</p>
+                        
+                        <h2>Our Philosophy</h2>
+                        <p>We believe that good design isn't just about aesthetics - it's about creating environments that feel right. By applying mathematical principles to interior design, we create spaces that are naturally balanced and pleasing to the human eye.</p>
+                        <p>Our geometric approach ensures that every element in your space has purpose and placement, creating a cohesive environment that promotes wellbeing and visual harmony.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="assets/images/architects.jpg" alt="architects">
+                    </div>
+                </div>
+                
+                <div class="about-stats" style="margin-top: 3rem;">
+                    <div class="stat">
+                        <div class="stat-number">8</div>
+                        <div class="stat-text">Years Experience</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">45</div>
+                        <div class="stat-text">Design Experts</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">25</div>
+                        <div class="stat-text">States Served</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">5</div>
+                        <div class="stat-text">Industry Awards</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Page -->
+    <section id="services" class="page">
+        <div class="container">
+            <div class="section">
+                <h1 class="section-title">Our Services</h1>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-paint-roller"></i>
+                        </div>
+                        <h3 class="service-title">Geometric Painting</h3>
+                        <p>Our signature service applies mathematical precision to wall painting. Using Fibonacci sequences and golden ratios, we create visually striking patterns that transform ordinary walls into works of art.</p>
+                        <ul>
+                            <li>• Custom geometric pattern design</li>
+                            <li>• Precision color blocking</li>
+                            <li>• Mathematical proportion application</li>
+                            <li>• Premium eco-friendly paints</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-accent" data-page="contact">Get Quote</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <h3 class="service-title">Interior Design</h3>
+                        <p>Transform your space with our geometric interior design services. We create asymmetric layouts with mathematical harmony, ensuring every element contributes to a cohesive whole.</p>
+                        <ul>
+                            <li>• Geometric space planning</li>
+                            <li>• Furniture selection and placement</li>
+                            <li>• Mathematical lighting design</li>
+                            <li>• Custom geometric installations</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-accent" data-page="contact">Get Quote</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="service-title">Color Consultation</h3>
+                        <p>Our color experts apply advanced color theory to select palettes that enhance geometric designs. We use our signature color palette to create mathematically balanced environments.</p>
+                        <ul>
+                            <li>• Custom color palette development</li>
+                            <li>• Geometric color blocking strategies</li>
+                            <li>• Lighting condition analysis</li>
+                            <li>• Mood and atmosphere planning</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-accent" data-page="contact">Get Quote</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-ruler-combined"></i>
+                        </div>
+                        <h3 class="service-title">Spatial Planning</h3>
+                        <p>Using mathematical principles, we optimize your space for both function and aesthetics. Our spatial planning service ensures every square foot serves a purpose while maintaining geometric harmony.</p>
+                        <ul>
+                            <li>• Golden ratio space division</li>
+                            <li>• Traffic flow optimization</li>
+                            <li>• Functional zoning</li>
+                            <li>• Scale and proportion analysis</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-accent" data-page="contact">Get Quote</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Page -->
+    <section id="blog" class="page">
+        <div class="container">
+            <div class="section">
+                <h1 class="section-title">Design Blog</h1>
+                <div class="blog-grid">
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="assets/images/pillow.jpg" alt="architects">
+                        </div>
+                        <div class="blog-content">
+                            <h3 class="blog-title">The Golden Ratio in Modern Interiors</h3>
+                            <div class="blog-meta">
+                                <span class="blog-date">June 15, 2023</span>
+                                <span class="blog-category">Design Theory</span>
+                            </div>
+                            <p>The golden ratio, approximately 1.618, appears throughout nature and has been used in art and architecture for centuries. In modern interior design, applying this mathematical principle can create spaces that feel naturally balanced and visually appealing.</p>
+                            <p>We explore how to identify golden ratio proportions in your space and apply them to furniture placement, wall divisions, and decorative elements.</p>
+                            <a href="#" class="btn">Read Full Article</a>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="assets/images/side lamps.jpg" alt="architects">
+                        </div>
+                        <div class="blog-content">
+                            <h3 class="blog-title">Geometric Patterns: Beyond Basic Shapes</h3>
+                            <div class="blog-meta">
+                                <span class="blog-date">May 28, 2023</span>
+                                <span class="blog-category">Trends</span>
+                            </div>
+                            <p>While triangles, squares, and circles form the foundation of geometric design, advanced patterns can transform ordinary rooms into mathematical masterpieces. Explore tessellations, fractals, and non-Euclidean geometries in interior applications.</p>
+                            <p>Learn how to incorporate complex geometric patterns without overwhelming your space, creating visual interest while maintaining harmony.</p>
+                            <a href="#" class="btn">Read Full Article</a>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="assets/images/wall-self.jpg" alt="architects">
+                        </div>
+                        <div class="blog-content">
+                            <h3 class="blog-title">Color Theory for Geometric Spaces</h3>
+                            <div class="blog-meta">
+                                <span class="blog-date">April 12, 2023</span>
+                                <span class="blog-category">Color Science</span>
+                            </div>
+                            <p>Selecting colors for geometric designs requires careful consideration. The right palette enhances mathematical patterns without competing for attention. Discover how to use color value, saturation, and temperature to highlight geometric elements.</p>
+                            <p>We break down our signature color palette and explain the psychological impact of each hue in geometric environments.</p>
+                            <a href="#" class="btn">Read Full Article</a>
+                        </div>
+                    </article>
+                    <article class="blog-card">
+                        <div class="blog-image">
+                            <img src="assets/images/bedroom-5.jpg" alt="architects">
+                        </div>
+                        <div class="blog-content">
+                            <h3 class="blog-title">Fibonacci in Furniture Arrangement</h3>
+                            <div class="blog-meta">
+                                <span class="blog-date">March 5, 2023</span>
+                                <span class="blog-category">Practical Tips</span>
+                            </div>
+                            <p>The Fibonacci sequence appears throughout nature, from sunflower seeds to nautilus shells. Applying this sequence to furniture arrangement creates organic flow and visual harmony in your living spaces.</p>
+                            <p>Learn practical techniques for measuring and implementing Fibonacci proportions in room layouts, creating spaces that feel both intentional and naturally comfortable.</p>
+                            <a href="#" class="btn">Read Full Article</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page">
+        <div class="container">
+            <div class="section">
+                <h1 class="section-title">Contact Us</h1>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Get in Touch</h2>
+                        <p>Ready to transform your space with geometric design? Contact us for a consultation. We serve clients across the United States with our unique mathematical approach to interior design and painting.</p>
+                        
+                        <div class="contact-info" style="margin-top: 2rem;">
+                            <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                <i class="fas fa-map-marker-alt" style="color: var(--secondary); margin-right: 1rem;"></i>
+                                <span>Serving the United States</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                <i class="fas fa-phone" style="color: var(--secondary); margin-right: 1rem;"></i>
+                                <span>1-800-DESIGN-1</span>
+                            </div>
+                            <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                <i class="fas fa-envelope" style="color: var(--secondary); margin-right: 1rem;"></i>
+                                <span>info@thedesignplayroom.site</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                        <form class="contact-form" id="contact-form" style="padding: 2rem;">
+                            <h3 style="margin-bottom: 1.5rem;">Request a Quote</h3>
+                            <div style="margin-bottom: 1rem;">
+                                <input type="text" placeholder="Your Name" required style="width: 100%; padding: 0.8rem; background-color: rgba(248, 244, 241, 0.1); border: none; color: var(--light); font-family: 'Montserrat', sans-serif; clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); margin-bottom: 1rem;">
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <input type="email" placeholder="Your Email" required style="width: 100%; padding: 0.8rem; background-color: rgba(248, 244, 241, 0.1); border: none; color: var(--light); font-family: 'Montserrat', sans-serif; clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); margin-bottom: 1rem;">
+                            </div>
+                            <div style="margin-bottom: 1rem;">
+                                <input type="tel" placeholder="Your Phone" style="width: 100%; padding: 0.8rem; background-color: rgba(248, 244, 241, 0.1); border: none; color: var(--light); font-family: 'Montserrat', sans-serif; clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); margin-bottom: 1rem;">
+                            </div>
+                            <div style="margin-bottom: 1.5rem;">
+                                <textarea placeholder="Project Requirements" rows="4" style="width: 100%; padding: 0.8rem; background-color: rgba(248, 244, 241, 0.1); border: none; color: var(--light); font-family: 'Montserrat', sans-serif; clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%); resize: vertical;"></textarea>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%;">Submit Request</button>
+                        </form>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Policy Page -->
+    <section id="privacy" class="page">
+        <div class="container">
+            <div class="section">
+                <div class="legal-content">
+                    <h1 class="section-title">Privacy Policy</h1>
+                    
+                    <div class="legal-section">
+                        <p>Last updated: June 15, 2023</p>
+                        <p>This Privacy Policy describes how TheDesignPlayroom ("we", "us", or "our") collects, uses, and discloses your personal information when you visit our website TheDesignPlayroom.site (the "Site") or use our services.</p>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Information We Collect</h2>
+                        
+                        <h3>Personal Information</h3>
+                        <p>We may collect the following personal information:</p>
+                        <ul class="legal-list">
+                            <li>Contact information (name, email address, phone number)</li>
+                            <li>Project requirements and preferences</li>
+                            <li>Location information for service area verification</li>
+                            <li>Communication preferences</li>
+                        </ul>
+
+                        <h3>Automatically Collected Information</h3>
+                        <p>When you visit our Site, we automatically collect certain information about your device, including:</p>
+                        <ul class="legal-list">
+                            <li>IP address and general location</li>
+                            <li>Browser type and version</li>
+                            <li>Pages you view and time spent on pages</li>
+                            <li>Referring website information</li>
+                        </ul>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>How We Use Your Information</h2>
+                        <p>We use the information we collect for various purposes, including:</p>
+                        <ul class="legal-list">
+                            <li>Providing and maintaining our services</li>
+                            <li>Responding to your inquiries and providing quotes</li>
+                            <li>Sending newsletters and marketing communications (with your consent)</li>
+                            <li>Improving our website and services</li>
+                            <li>Complying with legal obligations</li>
+                        </ul>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Data Sharing and Disclosure</h2>
+                        <p>We do not sell your personal information. We may share your information with:</p>
+                        <ul class="legal-list">
+                            <li>Service providers who assist in our operations</li>
+                            <li>Legal authorities when required by law</li>
+                            <li>Business partners with your explicit consent</li>
+                        </ul>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Your Rights</h2>
+                        <p>Depending on your location, you may have the following rights regarding your personal information:</p>
+                        <ul class="legal-list">
+                            <li>Access to your personal data</li>
+                            <li>Correction of inaccurate data</li>
+                            <li>Deletion of your personal data</li>
+                            <li>Restriction of processing</li>
+                            <li>Data portability</li>
+                            <li>Objection to processing</li>
+                        </ul>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Cookies and Tracking</h2>
+                        <p>We use cookies and similar tracking technologies to track activity on our Site. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.</p>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Contact Us</h2>
+                        <p>If you have any questions about this Privacy Policy, please contact us at:</p>
+                        <p>Email: privacy@thedesignplayroom.site<br>
+                        Phone: 1-800-DESIGN-1</p>
+                    </div>
+
+                    <a href="#home" class="btn back-btn" data-page="home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms & Conditions Page -->
+    <section id="terms" class="page">
+        <div class="container">
+            <div class="section">
+                <div class="legal-content">
+                    <h1 class="section-title">Terms & Conditions</h1>
+                    
+                    <div class="legal-section">
+                        <p>Last updated: June 15, 2023</p>
+                        <p>Please read these Terms and Conditions ("Terms") carefully before using the TheDesignPlayroom.site website and services operated by TheDesignPlayroom ("us", "we", or "our").</p>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Services</h2>
+                        <p>TheDesignPlayroom provides home interior design and home decor services throughout the United States. Our services include:</p>
+                        <ul class="legal-list">
+                            <li>Geometric painting and wall treatments</li>
+                            <li>Interior design consultation</li>
+                            <li>Color consultation</li>
+                            <li>Spatial planning</li>
+                            <li>Custom geometric installations</li>
+                        </ul>
+                        <p>All services are subject to availability and geographic restrictions within the United States.</p>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Quotes and Pricing</h2>
+                        <p>All quotes provided are estimates based on initial information and may be subject to change after on-site assessment. Final pricing will be confirmed in writing before work begins.</p>
+                        <p>Quotes are valid for 30 days from the date of issue.</p>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Payments and Cancellations</h2>
+                        
+                        <h3>Payment Terms</h3>
+                        <p>We require a 50% deposit to secure project dates, with the balance due upon completion. Payment methods accepted include credit cards, bank transfers, and certified checks.</p>
+
+                        <h3>Cancellation Policy</h3>
+                        <p>Cancellations made more than 14 days before the scheduled start date will receive a full refund of any deposit. Cancellations within 14 days may be subject to a cancellation fee of up to 25% of the project estimate.</p>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Intellectual Property</h2>
+                        <p>All design concepts, geometric patterns, and proprietary methodologies remain the intellectual property of TheDesignPlayroom until full payment is received.</p>
+                        <p>Upon full payment, clients receive a license to use the designs in their specified property. TheDesignPlayroom retains the right to use project photographs for portfolio and marketing purposes, unless otherwise agreed in writing.</p>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Warranties and Guarantees</h2>
+                        <p>We guarantee our workmanship for a period of 2 years from project completion. This covers defects in materials and workmanship but does not cover damage caused by improper maintenance, accidents, or natural wear and tear.</p>
+                        <p>Manufacturer warranties on materials and products are passed through to the client.</p>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Limitation of Liability</h2>
+                        <p>TheDesignPlayroom's total liability for any claim arising from our services shall not exceed the total amount paid by the client for those specific services.</p>
+                        <p>We are not liable for incidental, consequential, or special damages, including but not limited to loss of use of property or inconvenience.</p>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Governing Law</h2>
+                        <p>These Terms shall be governed by and construed in accordance with the laws of the State of New York, without regard to its conflict of law provisions.</p>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Changes to Terms</h2>
+                        <p>We reserve the right to modify these Terms at any time. We will notify users of any material changes by posting the new Terms on this page and updating the "last updated" date.</p>
+                    </div>
+
+                    <div class="legal-section">
+                        <h2>Contact Information</h2>
+                        <p>For any questions about these Terms, please contact us at:</p>
+                        <p>Email: legal@thedesignplayroom.site<br>
+                        Phone: 1-800-DESIGN-1</p>
+                    </div>
+
+                    <a href="#home" class="btn back-btn" data-page="home"><i class="fas fa-arrow-left"></i> Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">TheDesign<span>Playroom</span></div>
+                    <p>Transforming homes across the United States with mathematically-inspired interior design and precision painting services.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3 class="footer-heading">Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" data-page="home">Home</a></li>
+                        <li><a href="#about" data-page="about">About</a></li>
+                        <li><a href="#services" data-page="services">Services</a></li>
+                        <li><a href="#blog" data-page="blog">Blog</a></li>
+                        <li><a href="#contact" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3 class="footer-heading">Services</h3>
+                    <ul>
+                        <li><a href="#services" data-page="services">Geometric Painting</a></li>
+                        <li><a href="#services" data-page="services">Interior Design</a></li>
+                        <li><a href="#services" data-page="services">Color Consultation</a></li>
+                        <li><a href="#services" data-page="services">Spatial Planning</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3 class="footer-heading">Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Serving the United States</li>
+                        <li><i class="fas fa-phone"></i> 1-800-DESIGN-1</li>
+                        <li><i class="fas fa-envelope"></i> info@thedesignplayroom.site</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 TheDesignPlayroom. All rights reserved. | <a href="#privacy" data-page="privacy">Privacy Policy</a> | <a href="#terms" data-page="terms">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Consent -->
+    <div class="cookie-consent" id="cookie-consent">
+        <div class="container">
+            <div class="cookie-content">
+                <div class="cookie-text">
+                    <p>We use cookies to enhance your experience and analyze our traffic. By clicking "Accept", you consent to our use of cookies.</p>
+                </div>
+                <div class="cookie-btns">
+                    <button class="btn" id="accept-cookies">Accept</button>
+                    <button class="btn btn-accent" id="decline-cookies">Decline</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Single Page Application Navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Page navigation
+            const navLinks = document.querySelectorAll('.nav-link, .btn[data-page], .copyright a');
+            const pages = document.querySelectorAll('.page');
+            
+            function showPage(pageId) {
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                const activePage = document.getElementById(pageId);
+                if (activePage) {
+                    activePage.classList.add('active');
+                }
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Close mobile menu if open
+                navMenu.classList.remove('active');
+            }
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page') || this.getAttribute('href').substring(1);
+                    showPage(pageId);
+                    
+                    // Scroll to top when navigating
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Mobile menu toggle
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+            
+            hamburger.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Header scroll effect
+            const header = document.getElementById('header');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Form submissions
+            const newsletterForm = document.getElementById('newsletter-form');
+            const contactForm = document.getElementById('contact-form');
+            
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                alert(`Thank you for subscribing with ${email}! You'll receive our design insights soon.`);
+                this.reset();
+            });
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your inquiry! We will contact you within 24 hours.');
+                this.reset();
+            });
+            
+            // Cookie consent
+            const cookieConsent = document.getElementById('cookie-consent');
+            const acceptCookies = document.getElementById('accept-cookies');
+            const declineCookies = document.getElementById('decline-cookies');
+            
+            // Check if user has already made a choice
+            if (!localStorage.getItem('cookiesAccepted')) {
+                setTimeout(() => {
+                    cookieConsent.classList.add('active');
+                }, 1000);
+            }
+            
+            acceptCookies.addEventListener('click', function() {
+                localStorage.setItem('cookiesAccepted', 'true');
+                cookieConsent.classList.remove('active');
+            });
+            
+            declineCookies.addEventListener('click', function() {
+                localStorage.setItem('cookiesAccepted', 'false');
+                cookieConsent.classList.remove('active');
+            });
+            
+            // Scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements for animation
+            document.querySelectorAll('.service-card, .blog-card, .stat').forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Initialize with home page
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
